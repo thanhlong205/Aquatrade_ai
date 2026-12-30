@@ -6,6 +6,8 @@ import realtimeClient from '../../services/realtimeClient';
 import { notify } from '../../utils/toast';
 import { uploadVideoToCloudinary } from '../../utils/cloudinaryUpload';
 
+const AI_SERVICE_URL = process.env.REACT_APP_AI_SERVICE_URL || 'http://172.20.10.3:8000';
+
 const ORDER_REFRESH_EVENT_TYPES = new Set([
     'ORDER_STATUS_CHANGED',
     'PAYOUT_APPROVED',
@@ -382,7 +384,7 @@ const AdminDashboard = () => {
             
             // Gửi cờ đóng sang FastAPI để tắt PyQt5 GUI (vì user đã chốt kết quả)
             try {
-                await fetch(`http://localhost:8000/ai/v1/jobs/close/${aiOrder.id}`, { method: 'POST' });
+                await fetch(`${AI_SERVICE_URL}/ai/v1/jobs/close/${aiOrder.id}`, { method: 'POST' });
             } catch (closeErr) {
                 console.warn('Lỗi khi gửi cờ đóng PyQt5:', closeErr);
             }
@@ -995,7 +997,7 @@ const AdminDashboard = () => {
                     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
                         <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
                             <div className="relative h-64 bg-slate-100">
-                                <img src={selectedListing.imageUrl || 'https://via.placeholder.com/600x400'} alt="" className="w-full h-full object-cover" />
+                                <img src={selectedListing.thumbnailUrl || 'https://via.placeholder.com/600x400'} alt={selectedListing.title || 'Ảnh bài đăng'} className="w-full h-full object-cover" />
                                 <button
                                     onClick={() => setSelectedListing(null)}
                                     className="absolute top-4 right-4 w-10 h-10 bg-black/20 hover:bg-black/40 backdrop-blur-md rounded-full text-white flex items-center justify-center transition-all"
@@ -1011,7 +1013,7 @@ const AdminDashboard = () => {
                                 <div className="grid grid-cols-3 gap-4">
                                     <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Giá bán</p>
-                                        <p className="text-lg font-bold text-cyan-600">{(selectedListing?.price || 0).toLocaleString()}đ</p>
+                                        <p className="text-lg font-bold text-cyan-600">{Number(selectedListing?.pricePerFish || 0).toLocaleString('vi-VN')}đ</p>
                                     </div>
                                     <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Danh mục</p>
@@ -1019,7 +1021,7 @@ const AdminDashboard = () => {
                                     </div>
                                     <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                                         <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Số lượng</p>
-                                        <p className="text-lg font-bold text-slate-800">{selectedListing.quantity || 1} {selectedListing.unit || 'kg'}</p>
+                                        <p className="text-lg font-bold text-slate-800">{Number(selectedListing.availableQuantity ?? selectedListing.estimatedQuantity ?? 0).toLocaleString('vi-VN')} con</p>
                                     </div>
                                 </div>
                                 <div>

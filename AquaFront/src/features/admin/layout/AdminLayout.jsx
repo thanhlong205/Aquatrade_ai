@@ -1,8 +1,13 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const AdminLayout = ({ children }) => {
     const location = useLocation();
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+    useEffect(() => {
+        setIsMenuOpen(false);
+    }, [location.pathname]);
     
     // Lấy thông tin user từ localStorage
     const user = JSON.parse(localStorage.getItem('user')) || {};
@@ -19,7 +24,26 @@ const AdminLayout = ({ children }) => {
 
     return (
         <div className="bg-surface text-on-surface antialiased min-h-screen flex font-['Inter'] selection:bg-cyan-500/30">
-            <aside className="fixed left-0 top-0 h-full w-64 border-r border-cyan-500/5 bg-slate-50 dark:bg-slate-950 flex flex-col py-6 z-50">
+            <button
+                type="button"
+                aria-label={isMenuOpen ? 'Close admin menu' : 'Open admin menu'}
+                aria-expanded={isMenuOpen}
+                onClick={() => setIsMenuOpen((open) => !open)}
+                className="fixed left-3 top-3 z-[60] flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 lg:hidden"
+            >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                    {isMenuOpen ? <><path d="m6 6 12 12" /><path d="M18 6 6 18" /></> : <><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></>}
+                </svg>
+            </button>
+            {isMenuOpen && (
+                <button
+                    type="button"
+                    aria-label="Close admin menu"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="fixed inset-0 z-40 bg-slate-950/50 lg:hidden"
+                />
+            )}
+            <aside className={`${isMenuOpen ? 'flex' : 'hidden'} lg:flex fixed left-0 top-0 h-full w-64 max-w-[85vw] border-r border-cyan-500/5 bg-slate-50 dark:bg-slate-950 flex-col py-6 z-50 shadow-2xl lg:max-w-none lg:shadow-none`}>
                 {/* logo */}
                 <div className="px-6 mb-10">
                     <div className="flex items-center gap-3">
@@ -35,7 +59,7 @@ const AdminLayout = ({ children }) => {
                     </div>
                 </div>
 
-                <nav className="flex-1 px-4 space-y-1">
+                <nav onClick={() => setIsMenuOpen(false)} className="flex-1 px-4 space-y-1 overflow-y-auto">
                     <Link to="/" className="flex items-center gap-3 px-4 py-3 rounded-lg uppercase tracking-widest text-[10px] font-bold transition-all duration-300 hover:pl-2 text-slate-500 dark:text-slate-400 hover:bg-cyan-500/5">
                         <span className="material-symbols-outlined">shopping_cart</span>
                         <span>View Marketplace</span>
@@ -92,7 +116,7 @@ const AdminLayout = ({ children }) => {
                             <span>Support</span>
                         </button>
                         <button 
-                            onClick={handleLogout}
+                            onClick={() => { setIsMenuOpen(false); handleLogout(); }}
                             className="w-full flex items-center gap-3 px-4 py-2 text-red-500 hover:bg-red-50 transition-colors uppercase tracking-widest text-[10px] font-bold rounded-lg"
                         >
                             <span className="material-symbols-outlined text-sm">logout</span>
@@ -103,9 +127,9 @@ const AdminLayout = ({ children }) => {
             </aside>
 
             {/* Main Content Area */}
-            <main className="ml-64 flex-1 flex flex-col min-h-screen min-w-0 h-screen overflow-hidden">
+            <main className="ml-0 lg:ml-64 flex-1 flex flex-col min-h-screen min-w-0 h-screen overflow-hidden">
                 {/* TopAppBar */}
-                <header className="sticky top-0 right-0 z-40 w-full bg-white/70 backdrop-blur-md border-b border-cyan-500/10 flex items-center justify-between px-8 h-16 shrink-0">
+                <header className="sticky top-0 right-0 z-40 w-full bg-white/70 backdrop-blur-md border-b border-cyan-500/10 flex items-center justify-between pl-16 pr-4 lg:px-8 h-16 shrink-0">
                     <div className="flex items-center gap-4 flex-1">
                         <span className="text-xl font-bold tracking-tight text-slate-800">Aqua Crystal Admin</span>
                         <div className="h-4 w-px bg-slate-200 mx-2 hidden md:block"></div>

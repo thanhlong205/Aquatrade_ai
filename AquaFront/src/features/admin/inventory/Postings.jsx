@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Footer from '../../../components/layout/Footer';
 import AdminLayout from '../layout/AdminLayout';
 import api from '../../../services/api';
+import { uploadListingImageToCloudinary } from '../../../utils/cloudinaryImageUpload';
 
 const Postings = () => {
     const fileInputRef = useRef(null);
@@ -100,20 +101,14 @@ const Postings = () => {
 
         setLoading(true);
         try {
-            // Bước 1: Tải ảnh lên Backend
-            const uploadData = new FormData();
-            uploadData.append('file', imageFile);
-            
-            const uploadResponse = await api.post('/files/upload', uploadData, {
-                headers: { 'Content-Type': 'multipart/form-data' }
-            });
-
-            const realImageUrl = uploadResponse.data.data;
+            // Bước 1: Tải ảnh trực tiếp lên Cloudinary bằng chữ ký do backend cấp.
+            const uploadedImage = await uploadListingImageToCloudinary(imageFile);
 
             // Bước 2: Đăng bài với link ảnh thật
             const response = await api.post('/listings', {
                 ...formData,
-                thumbnailUrl: realImageUrl,
+                thumbnailUrl: uploadedImage.secureUrl,
+                thumbnailPublicId: uploadedImage.publicId,
                 sizeMin: parseFloat(formData.sizeMin),
                 sizeMax: parseFloat(formData.sizeMax),
                 pricePerFish: parseFloat(formData.pricePerFish),

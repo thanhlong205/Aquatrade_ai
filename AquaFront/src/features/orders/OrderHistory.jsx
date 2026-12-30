@@ -6,6 +6,8 @@ import realtimeClient from '../../services/realtimeClient';
 import { notify } from '../../utils/toast';
 import { uploadVideoToCloudinary } from '../../utils/cloudinaryUpload';
 
+const AI_SERVICE_URL = process.env.REACT_APP_AI_SERVICE_URL || 'http://172.20.10.3:8000';
+
 const DEFAULT_AI_TOLERANCE_PERCENT = 10;
 const FALLBACK_AI_IMAGE = 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=800';
 
@@ -404,7 +406,7 @@ const OrderHistory = () => {
             
             // Gửi cờ đóng sang FastAPI để tắt PyQt5 GUI (vì user đã chốt kết quả)
             try {
-                await fetch(`http://localhost:8000/ai/v1/jobs/close/${aiOrder.id}`, { method: 'POST' });
+                await fetch(`${AI_SERVICE_URL}/ai/v1/jobs/close/${aiOrder.id}`, { method: 'POST' });
             } catch (closeErr) {
                 console.warn('Lỗi khi gửi cờ đóng PyQt5:', closeErr);
             }

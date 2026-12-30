@@ -35,7 +35,7 @@ const Header = () => {
                 <span className="font-medium">Tài khoản của bạn chưa được xác thực. Vui lòng vào Cài đặt để xác thực tài khoản và tăng độ tin cậy.</span>
             </div>
         )}
-        <header className="h-16 bg-white/70 dark:bg-background-dark/70 backdrop-blur-md sticky top-0 z-40 px-8 flex items-center justify-between border-b border-primary/5">
+        <header className="h-16 bg-white/70 dark:bg-background-dark/70 backdrop-blur-md sticky top-0 z-40 pl-16 pr-4 lg:px-8 flex items-center justify-between border-b border-primary/5">
             <div className="flex-1 max-w-xl">
                 <div className="relative group">
                     <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 group-focus-within:text-primary transition-colors">
