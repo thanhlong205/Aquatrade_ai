@@ -11,7 +11,8 @@ public class RealtimeProperties {
     private List<String> allowedOrigins = new ArrayList<>(List.of(
             "http://localhost:3000",
             "http://localhost:5173",
-            "http://localhost:8090"
+            "http://localhost:8090",
+            "http://127.0.0.1:*"
     ));
 
     private Redis redis = new Redis();

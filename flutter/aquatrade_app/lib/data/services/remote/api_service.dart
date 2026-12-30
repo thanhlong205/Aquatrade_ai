@@ -15,7 +15,7 @@ class ApiException implements Exception {
 class ApiService {
   final Dio _dio = Dio(
     BaseOptions(
-      baseUrl: kIsWeb ? 'http://localhost:8080/api/v1' : 'http://10.0.2.2:8080/api/v1',
+      baseUrl: kIsWeb ? 'http://localhost:8080/api/v1' : 'http://172.20.10.3:8080/api/v1',
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 10),
       headers: {'Content-Type': 'application/json'},

@@ -1,8 +1,8 @@
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 
-const DEFAULT_WS_URL = 'ws://localhost:8090/ws';
-const DEFAULT_SOCKJS_URL = 'http://localhost:8090/ws-sockjs';
+const DEFAULT_WS_URL = 'ws://172.20.10.3:8090/ws';
+const DEFAULT_SOCKJS_URL = 'http://172.20.10.3:8090/ws-sockjs';
 const MAX_SEEN_EVENT_IDS = 500;
 
 const parseMessageBody = (message) => {
