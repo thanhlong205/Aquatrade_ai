@@ -5,6 +5,7 @@ import com.aquatrade.core.dto.CloudinarySignatureResponse;
 import com.aquatrade.core.service.CloudinaryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -23,6 +24,12 @@ public class MediaController {
     @GetMapping("/upload-signature")
     public ResponseEntity<ApiResponse<CloudinarySignatureResponse>> getUploadSignature() {
         return ResponseEntity.ok(ApiResponse.success(cloudinaryService.generateSignature()));
+    }
+
+    @GetMapping("/listing-image-upload-signature")
+    @PreAuthorize("hasRole('SELLER')")
+    public ResponseEntity<ApiResponse<CloudinarySignatureResponse>> getListingImageUploadSignature() {
+        return ResponseEntity.ok(ApiResponse.success(cloudinaryService.generateListingImageSignature()));
     }
 
     /**

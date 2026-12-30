@@ -22,6 +22,7 @@ public class ListingDto {
     private Integer estimatedQuantity;
     private Integer availableQuantity;
     private String thumbnailUrl;
+    private String thumbnailPublicId;
     private ListingStatus status;
     private String sellerName;
     private String sellerId;
@@ -45,5 +46,6 @@ public class ListingDto {
         private BigDecimal pricePerFish;
         private Integer estimatedQuantity;
         private String thumbnailUrl;
+        private String thumbnailPublicId;
     }
 }

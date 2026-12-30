@@ -71,6 +71,7 @@ public class ListingServiceImpl implements ListingService {
                 .estimatedQuantity(request.getEstimatedQuantity())
                 .availableQuantity(request.getEstimatedQuantity())
                 .thumbnailUrl(request.getThumbnailUrl())
+                .thumbnailPublicId(request.getThumbnailPublicId())
                 .status(ListingStatus.PENDING_REVIEW)
                 .seller(seller)
                 .build();
@@ -114,6 +115,7 @@ public class ListingServiceImpl implements ListingService {
                 .estimatedQuantity(entity.getEstimatedQuantity())
                 .availableQuantity(entity.getAvailableQuantity())
                 .thumbnailUrl(entity.getThumbnailUrl())
+                .thumbnailPublicId(entity.getThumbnailPublicId())
                 .status(entity.getStatus())
                 .sellerName(entity.getSeller().getFullName())
                 .sellerId(entity.getSeller().getId().toString())

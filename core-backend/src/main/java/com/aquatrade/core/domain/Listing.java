@@ -58,6 +58,9 @@ public class Listing extends BaseObject {
     @Column(name = "thumbnail_url")
     private String thumbnailUrl;
 
+    @Column(name = "thumbnail_public_id", length = 255)
+    private String thumbnailPublicId;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
     private ListingStatus status;

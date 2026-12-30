@@ -27,11 +27,22 @@ public class CloudinaryService {
     @Value("${cloudinary.video-preset}")
     private String videoPreset;
 
+    @Value("${cloudinary.image-preset}")
+    private String imagePreset;
+
     /**
      * Tạo chữ ký bảo mật để Frontend có thể upload trực tiếp lên Cloudinary.
      * @return DTO chứa signature và timestamp
      */
     public CloudinarySignatureResponse generateSignature() {
+        return generateSignature(videoPreset, "aquatrade/videos");
+    }
+
+    public CloudinarySignatureResponse generateListingImageSignature() {
+        return generateSignature(imagePreset, "aquatrade/listings");
+    }
+
+    private CloudinarySignatureResponse generateSignature(String uploadPreset, String folder) {
         Cloudinary cloudinary = new Cloudinary(ObjectUtils.asMap(
                 "cloud_name", cloudName,
                 "api_key", apiKey,
@@ -41,8 +52,8 @@ public class CloudinaryService {
         
         Map<String, Object> params = new HashMap<>();
         params.put("timestamp", timestamp);
-        params.put("upload_preset", videoPreset);
-        params.put("folder", "aquatrade/videos");
+        params.put("upload_preset", uploadPreset);
+        params.put("folder", folder);
 
         String signature = cloudinary.apiSignRequest(params, apiSecret);
 
@@ -51,7 +62,7 @@ public class CloudinaryService {
                 .timestamp(timestamp)
                 .apiKey(apiKey)
                 .cloudName(cloudName)
-                .uploadPreset(videoPreset)
+                .uploadPreset(uploadPreset)
                 .build();
     }
 
